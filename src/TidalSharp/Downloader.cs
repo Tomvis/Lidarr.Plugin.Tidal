@@ -82,7 +82,7 @@ public class Downloader
     public async Task ApplyMetadataToTrackStream(string trackId, DownloadData<Stream> trackData, MediaResolution coverResolution = MediaResolution.s640, string lyrics = "", CancellationToken token = default)
     {
         byte[] magicBuffer = new byte[4];
-        await trackData.Data.ReadAsync(magicBuffer.AsMemory(0, 4), token);
+        await trackData.Data.ReadAtLeastAsync(magicBuffer.AsMemory(0, 4), 4, throwOnEndOfStream: false, token);
 
         trackData.Data.Seek(0, SeekOrigin.Begin);
 
